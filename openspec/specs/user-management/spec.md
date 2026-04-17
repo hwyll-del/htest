@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: User list display
-用户管理页面 SHALL 以表格形式展示用户列表，包含用户名、姓名、手机号、邮箱、状态、创建时间等字段。
+用户管理页面 SHALL 以表格形式展示用户列表，包含用户名、姓名、手机号、邮箱、状态、上级领导、创建时间等字段。
 
 #### Scenario: Display user list
 - **WHEN** 用户进入用户管理页面
-- **THEN** SHALL 展示用户列表表格，每行包含用户名、姓名、手机号、邮箱、状态、创建时间
+- **THEN** SHALL 展示用户列表表格，每行包含用户名、姓名、手机号、邮箱、状态、上级领导、创建时间
 
 #### Scenario: Empty state
 - **WHEN** 用户列表为空
@@ -34,7 +34,7 @@
 
 #### Scenario: Open add form
 - **WHEN** 用户点击"新增用户"按钮
-- **THEN** SHALL 弹出新增用户表单，包含用户名、姓名、手机号、邮箱、状态等字段
+- **THEN** SHALL 弹出新增用户表单，包含用户名、姓名、手机号、邮箱、状态、上级领导等字段
 
 #### Scenario: Submit new user
 - **WHEN** 用户填写表单并点击提交
@@ -49,7 +49,7 @@
 
 #### Scenario: Open edit form
 - **WHEN** 用户点击某用户的"编辑"操作
-- **THEN** SHALL 弹出编辑表单，表单字段 SHALL 回填该用户的当前数据
+- **THEN** SHALL 弹出编辑表单，表单字段 SHALL 回填该用户的当前数据，包括上级领导
 
 #### Scenario: Submit edit
 - **WHEN** 用户修改表单并点击提交
@@ -72,3 +72,18 @@
 #### Scenario: Toggle status
 - **WHEN** 用户点击状态切换开关
 - **THEN** 用户状态 SHALL 在启用和禁用之间切换，列表实时更新
+
+### Requirement: Leader selection in user form
+用户表单 SHALL 提供"上级领导"下拉选择框，选项来源于现有用户列表。
+
+#### Scenario: Load leader options
+- **WHEN** 用户打开新增或编辑用户弹窗
+- **THEN** SHALL 从用户列表加载用户数据作为上级领导的可选选项，展示用户姓名
+
+#### Scenario: Select leader
+- **WHEN** 用户在"上级领导"下拉框中选择一个用户
+- **THEN** 表单 SHALL 记录该用户的 ID 作为上级领导 ID
+
+#### Scenario: No leader selected
+- **WHEN** 用户未选择上级领导
+- **THEN** 该字段 SHALL 为空，不阻止表单提交（非必填）

@@ -39,9 +39,11 @@ export const userHandlers = [
   http.post('/api/users', async ({ request }) => {
     await delay(300);
     const body = (await request.json()) as UserFormData;
+    const leader = body.leaderId ? users.find((u) => u.id === body.leaderId) : null;
     const newUser = {
       id: nextId++,
       ...body,
+      leaderName: leader?.name ?? '',
       createdAt: new Date().toISOString().split('T')[0],
     };
     users.unshift(newUser);
@@ -57,7 +59,8 @@ export const userHandlers = [
     if (index === -1) {
       return HttpResponse.json({ code: 404, data: null, message: '用户不存在' });
     }
-    users[index] = { ...users[index], ...body };
+    const leader = body.leaderId ? users.find((u) => u.id === body.leaderId) : null;
+    users[index] = { ...users[index], ...body, leaderName: leader?.name ?? '' };
 
     return HttpResponse.json({ code: 0, data: users[index], message: 'ok' });
   }),

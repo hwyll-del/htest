@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
-import { Modal, Form, Input, Switch } from 'antd';
+import { useEffect, useState } from 'react';
+import { Modal, Form, Input, Switch, Select } from 'antd';
 import type { User, UserFormData } from '@/types/user';
+import { getUserList } from '@/api/user';
 
 interface UserFormProps {
   open: boolean;
@@ -12,9 +13,13 @@ interface UserFormProps {
 
 export default function UserForm({ open, editingUser, onOk, onCancel, confirmLoading }: UserFormProps) {
   const [form] = Form.useForm<UserFormData>();
+  const [userOptions, setUserOptions] = useState<{ value: number; label: string }[]>([]);
 
   useEffect(() => {
     if (open) {
+      getUserList({ page: 1, pageSize: 999 }).then((res) => {
+        setUserOptions(res.list.map((u) => ({ value: u.id, label: u.name })));
+      });
       if (editingUser) {
         form.setFieldsValue({
           username: editingUser.username,
@@ -22,6 +27,7 @@ export default function UserForm({ open, editingUser, onOk, onCancel, confirmLoa
           phone: editingUser.phone,
           email: editingUser.email,
           status: editingUser.status,
+          leaderId: editingUser.leaderId,
         });
       } else {
         form.resetFields();
@@ -43,7 +49,7 @@ export default function UserForm({ open, editingUser, onOk, onCancel, confirmLoa
       confirmLoading={confirmLoading}
       destroyOnClose
     >
-      <Form form={form} layout="vertical" initialValues={{ status: true }}>
+      <Form form={form} layout="vertical" initialValues={{ status: true, leaderId: null }}>
         <Form.Item name="username" label="用户名" rules={[{ required: true, message: '请输入用户名' }]}>
           <Input placeholder="请输入用户名" />
         </Form.Item>
@@ -55,6 +61,9 @@ export default function UserForm({ open, editingUser, onOk, onCancel, confirmLoa
         </Form.Item>
         <Form.Item name="email" label="邮箱" rules={[{ type: 'email', message: '邮箱格式不正确' }]}>
           <Input placeholder="请输入邮箱" />
+        </Form.Item>
+        <Form.Item name="leaderId" label="上级领导">
+          <Select placeholder="请选择上级领导" allowClear options={userOptions} />
         </Form.Item>
         <Form.Item name="status" label="状态" valuePropName="checked">
           <Switch checkedChildren="启用" unCheckedChildren="禁用" />

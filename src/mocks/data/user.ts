@@ -17,6 +17,9 @@ export const mockUsers: User[] = lastNames.map((lastName, index) => {
   const email = `${username}@${domains[index % domains.length]}`;
   const month = String((index % 12) + 1).padStart(2, '0');
   const day = String((index % 28) + 1).padStart(2, '0');
+  const leaderIndex = index > 0 ? (index - 1) % Math.max(index, 1) : null;
+  const leaderId = leaderIndex !== null ? leaderIndex + 1 : null;
+  const leaderName = leaderIndex !== null ? `${lastNames[leaderIndex]}${givenNames[leaderIndex % givenNames.length]}` : '';
   return {
     id: index + 1,
     username,
@@ -24,6 +27,8 @@ export const mockUsers: User[] = lastNames.map((lastName, index) => {
     phone,
     email,
     status: index % 5 !== 0,
+    leaderId,
+    leaderName,
     createdAt: `2024-${month}-${day}`,
   };
 });

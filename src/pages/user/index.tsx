@@ -67,6 +67,7 @@ export default function UserPage() {
     { title: '姓名', dataIndex: 'name', key: 'name' },
     { title: '手机号', dataIndex: 'phone', key: 'phone' },
     { title: '邮箱', dataIndex: 'email', key: 'email' },
+    { title: '上级领导', dataIndex: 'leaderName', key: 'leaderName' },
     {
       title: '状态',
       dataIndex: 'status',

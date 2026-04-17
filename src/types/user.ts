@@ -5,6 +5,8 @@ export interface User {
   phone: string;
   email: string;
   status: boolean;
+  leaderId: number | null;
+  leaderName: string;
   createdAt: string;
 }
 
@@ -14,6 +16,7 @@ export interface UserFormData {
   phone: string;
   email: string;
   status: boolean;
+  leaderId: number | null;
 }
 
 export interface UserListParams {
