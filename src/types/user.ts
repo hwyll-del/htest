@@ -7,6 +7,7 @@ export interface User {
   status: boolean;
   leaderId: number | null;
   leaderName: string;
+  department: string;
   createdAt: string;
 }
 
@@ -17,6 +18,7 @@ export interface UserFormData {
   email: string;
   status: boolean;
   leaderId: number | null;
+  department: string;
 }
 
 export interface UserListParams {

@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: User list display
-用户管理页面 SHALL 以表格形式展示用户列表，包含用户名、姓名、手机号、邮箱、状态、上级领导、创建时间等字段。
+用户管理页面 SHALL 以表格形式展示用户列表，包含用户名、姓名、手机号、邮箱、上级领导、所属部门、状态、创建时间等字段。
 
 #### Scenario: Display user list
 - **WHEN** 用户进入用户管理页面
-- **THEN** SHALL 展示用户列表表格，每行包含用户名、姓名、手机号、邮箱、状态、上级领导、创建时间
+- **THEN** SHALL 展示用户列表表格，每行包含用户名、姓名、手机号、邮箱、上级领导、所属部门、状态、创建时间
 
 #### Scenario: Empty state
 - **WHEN** 用户列表为空
@@ -34,7 +34,7 @@
 
 #### Scenario: Open add form
 - **WHEN** 用户点击"新增用户"按钮
-- **THEN** SHALL 弹出新增用户表单，包含用户名、姓名、手机号、邮箱、状态、上级领导等字段
+- **THEN** SHALL 弹出新增用户表单，包含用户名、姓名、手机号、邮箱、上级领导、所属部门、状态等字段
 
 #### Scenario: Submit new user
 - **WHEN** 用户填写表单并点击提交

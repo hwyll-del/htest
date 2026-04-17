@@ -3,6 +3,7 @@ import type { User } from '@/types/user';
 const lastNames = ['张', '李', '王', '刘', '陈', '杨', '赵', '黄', '周', '吴', '徐', '孙', '胡', '朱', '高', '林', '何', '郭', '马', '罗', '梁', '宋', '郑', '谢', '韩'];
 const givenNames = ['伟', '芳', '娜', '敏', '静', '强', '磊', '洋', '勇', '艳', '杰', '丽', '军', '超', '秀英', '明', '华', '飞', '平', '刚', '霞', '桂英', '文', '云', '建华'];
 const domains = ['qq.com', '163.com', 'gmail.com', 'outlook.com', 'company.com'];
+const departments = ['技术部', '产品部', '市场部', '运营部', '人事部', '财务部'];
 
 function randomPhone(): string {
   const prefixes = ['138', '139', '136', '158', '159', '188', '189', '135', '186', '177'];
@@ -29,6 +30,7 @@ export const mockUsers: User[] = lastNames.map((lastName, index) => {
     status: index % 5 !== 0,
     leaderId,
     leaderName,
+    department: departments[index % departments.length],
     createdAt: `2024-${month}-${day}`,
   };
 });
